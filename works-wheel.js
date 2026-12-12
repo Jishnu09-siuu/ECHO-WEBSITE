@@ -107,7 +107,7 @@ export function initWorksWheel(container, options = {}) {
 
   const items = options.items || DEFAULT_WORKS;
   const label = options.label || "Works '26";
-  const action = options.action !== undefined ? options.action : "View";
+  const action = options.action || null;
   const onSelect = options.onSelect || null;
 
   const count = items.length;
@@ -169,15 +169,12 @@ export function initWorksWheel(container, options = {}) {
     gradientOverlay.className = "pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent";
     face.appendChild(gradientOverlay);
 
-    // Bottom subtle info badge on card
+    // Bottom subtle info badge on card (title only, no view button)
     const cardInfo = document.createElement("div");
-    cardInfo.className = "pointer-events-none absolute left-3.5 bottom-3.5 right-3.5 flex items-center justify-between";
+    cardInfo.className = "pointer-events-none absolute left-3.5 bottom-3.5 right-3.5 flex items-center";
     cardInfo.innerHTML = `
-      <span class="text-[11px] font-mono tracking-wider text-white drop-shadow-sm font-semibold truncate max-w-[70%]">
+      <span class="text-[11px] font-mono tracking-wider text-white drop-shadow-sm font-semibold truncate max-w-full">
         ${item.title}
-      </span>
-      <span class="bg-white/95 text-neutral-900 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1 group-hover:scale-105 transition-transform">
-        ${action} ↗
       </span>
     `;
     face.appendChild(cardInfo);

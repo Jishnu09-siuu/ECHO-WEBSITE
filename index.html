@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Jishnu Mondal — Monochrome Editorial Developer & Designer Portfolio</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Jishnu Mondal — Portfolio</title>
   <meta name="description" content="Portfolio of Jishnu Mondal, a talented freelance designer & developer specializing in UI/UX, Web Design, Landing Pages, Figma, and Webflow.">
   
   <!-- Tailwind CSS v3 with Plugins -->
@@ -114,6 +117,27 @@
     /* ============================================================
        EDITORIAL HERO TITLE
        ============================================================ */
+    #hero-title {
+      opacity: 0;
+      filter: blur(22px);
+      transition: filter 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: filter, opacity;
+    }
+
+    #hero-title.hero-title-active {
+      opacity: 1;
+      filter: blur(0px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #hero-title {
+        opacity: 1 !important;
+        filter: none !important;
+        transition: none !important;
+      }
+    }
+
     /* Metallic gradient for lower text ("PORTFOLIO") only */
     .metallic-title {
       display: inline-block;
@@ -194,9 +218,302 @@
       transform: translateY(0);
       opacity: 1;
     }
+
+    /* ============================================================
+       FOOTER TEXT BLURRY-UPWARD REVEAL ANIMATION
+       ============================================================ */
+    .footer-reveal-item {
+      opacity: 0;
+      transform: translateY(42px);
+      filter: blur(14px);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, filter, opacity;
+    }
+
+    /* Active state when footer is visited */
+    #contact.footer-section-active .footer-reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0px);
+    }
+
+    /* Staggered delays for luxury feel */
+    #contact.footer-section-active .footer-delay-1 { transition-delay: 0.05s; }
+    #contact.footer-section-active .footer-delay-2 { transition-delay: 0.15s; }
+    #contact.footer-section-active .footer-delay-3 { transition-delay: 0.20s; }
+    #contact.footer-section-active .footer-delay-4 { transition-delay: 0.25s; }
+    #contact.footer-section-active .footer-delay-5 { transition-delay: 0.30s; }
+    #contact.footer-section-active .footer-delay-6 { transition-delay: 0.35s; }
+    #contact.footer-section-active .footer-delay-7 { transition-delay: 0.45s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .footer-reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ============================================================
+       MINIMAL EDITORIAL "ECHO." LOADING SCREEN
+       ============================================================ */
+    .netflix-loader {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000000;
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s;
+    }
+
+    .netflix-loader.loader-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .echo-brand-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .echo-text {
+      font-size: clamp(3.2rem, 9.5vw, 6.5rem);
+      font-weight: 900;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      display: flex;
+      align-items: baseline;
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.35);
+      position: relative;
+      user-select: none;
+    }
+
+    .echo-dot {
+      display: inline-block;
+      width: 0.18em;
+      height: 0.18em;
+      border-radius: 50%;
+      background: #FFFFFF;
+      margin-left: 0.12em;
+      box-shadow: 0 0 16px #FFFFFF;
+      opacity: 0;
+      transform: scale(0);
+      will-change: transform, opacity;
+    }
+
+    #echo-orbit-svg {
+      position: absolute;
+      inset: -180px -180px;
+      width: calc(100% + 360px);
+      height: calc(100% + 360px);
+      pointer-events: none;
+      overflow: visible;
+      z-index: 20;
+    }
   </style>
 </head>
 <body class="antialiased text-[#111] bg-[#FAFAFA]">
+
+  <!-- BEGIN: ECHO. Loading Screen with Orbital Wavy Dot -->
+  <div id="netflix-loader" class="netflix-loader" aria-label="Loading screen">
+    <div class="echo-brand-wrap" id="echo-brand-wrap">
+      <div class="echo-text" id="echo-wordmark">
+        <span id="echo-letters" style="opacity: 0; transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);">ECHO</span><span id="echo-dot" class="echo-dot"></span>
+      </div>
+      <!-- SVG overlay for the wavy line and flying dot -->
+      <svg id="echo-orbit-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="echo-dot-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <path id="echo-trail-path" fill="none" stroke="rgba(255, 255, 255, 0.75)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0;" />
+        <circle id="echo-flying-dot" r="6" fill="#FFFFFF" filter="url(#echo-dot-glow)" style="opacity: 0;" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function() {
+      const loader = document.getElementById('netflix-loader');
+      const letters = document.getElementById('echo-letters');
+      const staticDot = document.getElementById('echo-dot');
+      const wordmark = document.getElementById('echo-wordmark');
+      const svg = document.getElementById('echo-orbit-svg');
+      const pathEl = document.getElementById('echo-trail-path');
+      const flyingDot = document.getElementById('echo-flying-dot');
+      if (!loader || !letters || !staticDot) return;
+
+      document.body.style.overflow = 'hidden';
+
+      let dismissed = false;
+      function dismissLoader() {
+        if (dismissed) return;
+        dismissed = true;
+        loader.classList.add('loader-hidden');
+        document.body.style.overflow = '';
+        const heroTitle = document.getElementById('hero-title');
+        if (heroTitle) {
+          heroTitle.classList.add('hero-title-active');
+        }
+        setTimeout(() => {
+          if (loader.parentNode) loader.parentNode.removeChild(loader);
+        }, 550);
+      }
+
+      // Step 1: Reveal "ECHO" text first (without dot)
+      requestAnimationFrame(() => {
+        letters.style.opacity = '1';
+      });
+
+      // Step 2: After 600ms, the dot shows up at the end of ECHO
+      setTimeout(() => {
+        if (dismissed) return;
+        staticDot.style.transition = 'transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease';
+        staticDot.style.opacity = '1';
+        staticDot.style.transform = 'scale(1)';
+
+        // Step 3: At 1100ms, start the wavy round motion around ECHO
+        setTimeout(startWavyOrbit, 500);
+      }, 600);
+
+      function startWavyOrbit() {
+        if (dismissed) return;
+        const lRect = letters.getBoundingClientRect();
+        const dRect = staticDot.getBoundingClientRect();
+        const sRect = svg.getBoundingClientRect();
+
+        // Exact start coordinate (dot center) relative to SVG overlay:
+        const startX = (dRect.left + dRect.width / 2) - sRect.left;
+        const startY = (dRect.top + dRect.height / 2) - sRect.top;
+
+        // Exact horizontal and vertical center of the letters ECHO:
+        const centerX = (lRect.left + lRect.right) / 2 - sRect.left;
+        const centerY = (lRect.top + lRect.bottom) / 2 - sRect.top;
+        const halfWidth = lRect.width / 2;
+
+        // Distance and angle from center to resting dot:
+        const R_dot = Math.sqrt((startX - centerX) * (startX - centerX) + (startY - centerY) * (startY - centerY));
+        const theta0 = Math.atan2(startY - centerY, startX - centerX);
+
+        // Clearance radius to ensure the path stays completely outside 'E' and all letters:
+        const R_orbit = Math.max(halfWidth + 48, R_dot + 16);
+        const waveAmp = Math.max(12, Math.min(18, R_orbit * 0.08));
+
+        // 10 dynamic wave cycles around the circle
+        const N_WAVES = 10;
+        const numSamples = 84;
+        const pts = [];
+
+        for (let i = 0; i <= numSamples; i++) {
+          const t = i / numSamples;
+          // Sweep counter-clockwise (left, over the top, cleanly around 'E', under, and back to start)
+          const theta = theta0 - 2 * Math.PI * t;
+          // Smooth blend: departs from R_dot, widens to R_orbit around the perimeter, and returns to R_dot
+          const blend = Math.sin(Math.PI * t);
+          const base_r = R_dot + (R_orbit - R_dot) * blend;
+          const wave = waveAmp * Math.sin(2 * Math.PI * N_WAVES * t) * blend;
+          const r = base_r + wave;
+
+          const px = centerX + r * Math.cos(theta);
+          const py = centerY + r * Math.sin(theta);
+          pts.push({ x: px, y: py });
+        }
+
+        // Convert points to smooth Catmull-Rom cubic Bezier SVG path
+        let d = `M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)} `;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = i > 0 ? pts[i - 1] : pts[i];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = i + 2 < pts.length ? pts[i + 2] : pts[i + 1];
+
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = p1.y + (p2.y - p0.y) / 6;
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+          d += `C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)} `;
+        }
+
+        pathEl.setAttribute('d', d);
+        const totalLength = pathEl.getTotalLength();
+
+        pathEl.style.strokeDasharray = totalLength;
+        pathEl.style.strokeDashoffset = totalLength;
+        pathEl.style.opacity = '1';
+
+        // Swap to flying dot
+        staticDot.style.opacity = '0';
+        flyingDot.setAttribute('cx', startX);
+        flyingDot.setAttribute('cy', startY);
+        flyingDot.style.opacity = '1';
+
+        const duration = 1650; // smooth 1.65s travel duration
+        let startTime = null;
+
+        function easeInOutCubic(t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function animStep(timestamp) {
+          if (dismissed) return;
+          if (!startTime) startTime = timestamp;
+          const elapsed = timestamp - startTime;
+          const rawProgress = Math.min(elapsed / duration, 1);
+          const progress = easeInOutCubic(rawProgress);
+
+          const curDistance = progress * totalLength;
+          const point = pathEl.getPointAtLength(curDistance);
+
+          flyingDot.setAttribute('cx', point.x);
+          flyingDot.setAttribute('cy', point.y);
+          pathEl.style.strokeDashoffset = totalLength * (1 - progress);
+
+          if (rawProgress < 1) {
+            requestAnimationFrame(animStep);
+          } else {
+            // Dot has completed the full loop and returned to original position!
+            staticDot.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+            staticDot.style.opacity = '1';
+            flyingDot.style.opacity = '0';
+
+            // Smoothly fade out the wavy trail line
+            pathEl.style.transition = 'opacity 0.4s ease';
+            pathEl.style.opacity = '0';
+
+            // Seamlessly dissolve loading screen to reveal portfolio
+            setTimeout(dismissLoader, 450);
+          }
+        }
+
+        requestAnimationFrame(animStep);
+      }
+
+      loader.addEventListener('click', dismissLoader);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') dismissLoader();
+      }, { once: true });
+    })();
+  </script>
+  <!-- END: ECHO. Loading Screen with Orbital Wavy Dot -->
 
   <!-- Notification Toast Container -->
   <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -295,7 +612,7 @@
       
       <!-- Left Column: Designer info & Arrow -->
       <div class="md:col-span-3 flex flex-col items-start md:items-start pl-2 md:pl-6 order-2 md:order-1 pt-6 md:pt-0">
-        <span class="text-xs font-bold tracking-wider uppercase text-neutral-800 mb-6">DESIGNER EST.2000</span>
+        <span class="text-xs font-bold tracking-wider uppercase text-neutral-800 mb-6">DESIGNER EST.2025</span>
         <a class="circle-btn w-14 h-14 md:w-16 md:h-16 border-neutral-300" href="#about" aria-label="Scroll to About Section">
           <svg class="w-5 h-5 text-neutral-800 transform rotate-45" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -337,6 +654,33 @@
     </div>
   </main>
   <!-- END: Hero Section -->
+
+  <script>
+    (function initHeroTitleReveal() {
+      const heroSection = document.getElementById('home');
+      const heroTitle = document.getElementById('hero-title');
+      if (!heroSection || !heroTitle) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const loader = document.getElementById('netflix-loader');
+          // If loading screen is currently running, dismissLoader handles initial reveal
+          if (loader && !loader.classList.contains('loader-hidden')) return;
+
+          if (entry.isIntersecting) {
+            heroTitle.classList.add('hero-title-active');
+          } else {
+            // Reset when scrolled away so it re-animates every time user visits
+            heroTitle.classList.remove('hero-title-active');
+          }
+        });
+      }, {
+        threshold: 0.15
+      });
+
+      observer.observe(heroSection);
+    })();
+  </script>
 
   <!-- BEGIN: About Section (ScrollExpandMedia Component) -->
   <section class="relative w-full bg-[#0D0D0D] text-white" id="about" style="min-height: 200vh;">
@@ -779,7 +1123,7 @@
     <div class="max-w-[1400px] mx-auto px-6 md:px-14 flex flex-col items-center">
       
       <!-- Metallic Callout Headline -->
-      <div class="w-full text-center py-6 md:py-10">
+      <div class="w-full text-center py-6 md:py-10 footer-reveal-item footer-delay-1">
         <h2 class="text-[12vw] md:text-[8rem] lg:text-[10rem] font-black uppercase leading-none tracking-tight footer-metallic-title select-none cursor-pointer" onclick="openContactModal()">
           LET'S TALK
         </h2>
@@ -787,32 +1131,55 @@
 
       <!-- Action Button Pills -->
       <div class="flex flex-wrap items-center justify-center gap-3.5 mt-8 mb-20">
-        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://www.instagram.com/echo__builds/" target="_blank" rel="noopener">
+        <a class="footer-reveal-item footer-delay-2 px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://www.instagram.com/echo__builds/" target="_blank" rel="noopener">
           INSTAGRAM
         </a>
-        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://x.com/Jishn8m" target="_blank" rel="noopener">
+        <a class="footer-reveal-item footer-delay-3 px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://x.com/Jishn8m" target="_blank" rel="noopener">
           TWITTER
         </a>
-        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://www.linkedin.com/in/jishnu-mondal/" target="_blank" rel="noopener">
+        <a class="footer-reveal-item footer-delay-4 px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://www.linkedin.com/in/jishnu-mondal/" target="_blank" rel="noopener">
           LINKEDIN
         </a>
-        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://github.com/Jishnu09-siuu" target="_blank" rel="noopener">
+        <a class="footer-reveal-item footer-delay-5 px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://github.com/Jishnu09-siuu" target="_blank" rel="noopener">
           GITHUB
         </a>
-        <button onclick="openContactModal()" class="px-7 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wider uppercase transition transform hover:scale-105">
+        <button onclick="openContactModal()" class="footer-reveal-item footer-delay-6 px-7 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wider uppercase transition transform hover:scale-105">
           CONTACT ME
         </button>
       </div>
 
       <!-- Bottom Credits Bar -->
       <div class="w-full pt-8 border-t border-neutral-900 flex flex-col md:flex-row items-center justify-between text-[10px] tracking-widest uppercase text-neutral-600 font-semibold gap-4">
-        <div>PORTFOLIO. ALL RIGHTS RESERVED</div>
-        <div>DESIGN BY JISHNU MONDAL</div>
+        <div class="footer-reveal-item footer-delay-7">PORTFOLIO. ALL RIGHTS RESERVED</div>
+        <div class="footer-reveal-item footer-delay-7">DESIGN BY JISHNU MONDAL</div>
       </div>
 
     </div>
   </footer>
   <!-- END: Contact / Let's Talk Footer -->
+
+  <script>
+    (function initFooterReveal() {
+      const footer = document.getElementById('contact');
+      if (!footer) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            footer.classList.add('footer-section-active');
+          } else {
+            // Re-trigger every time the user visits the section
+            footer.classList.remove('footer-section-active');
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      observer.observe(footer);
+    })();
+  </script>
 
   <!-- MODAL: Project Detail Modal -->
   <div id="project-modal" onclick="if(event.target === this) closeProjectModal()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md opacity-0 pointer-events-none flex items-center justify-center p-4">
@@ -1355,15 +1722,13 @@
 
   <!-- WorksWheel 3D Drum Reel Initialization -->
   <script type="module">
-    import { initWorksWheel, DEFAULT_WORKS } from './works-wheel.js';
-
-    function startWorksWheel() {
+    async function startWorksWheel() {
       const container = document.getElementById('works-wheel-container');
       if (container) {
+        const { initWorksWheel, DEFAULT_WORKS } = await import(`./works-wheel.js?v=${Date.now()}`);
         const wheelInstance = initWorksWheel(container, {
           items: DEFAULT_WORKS,
           label: "Works '26",
-          action: "View",
           onSelect: (index, item) => {
             if (window.openProjectModal) {
               window.openProjectModal(item);
